@@ -1,0 +1,52 @@
+.guide-intro {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  padding-block: clamp(36px, 6vw, 92px);
+}
+.guide-intro h1 { font-size: clamp(42px, 5vw, 72px); }
+.guide-intro p { margin-top: 18px; max-width: 55ch; font-size: clamp(17px, 1.7vw, 21px); }
+.guide-intro img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.guide-body {
+  --reading-width: 780px;
+  --section-space: clamp(28px, 3.6vw, 52px);
+  display: flow-root;
+  width: 100%;
+  font-size: 17px;
+}
+/* Keep the text column aligned while each topic fills the page frame. */
+.guide-body > section:not(.guide-request) {
+  padding-block: var(--section-space);
+  padding-inline: max(var(--gutter), (100% - var(--reading-width)) / 2);
+}
+.guide-body > section:nth-child(odd):not(.guide-request) { background: var(--section-tint); }
+.guide-body h2 { font-size: clamp(27px, 3.25vw, 40px); text-wrap: pretty; }
+.guide-body p, .guide-body dl, .guide-body ul, .guide-body ol { margin-block: 14px 0; }
+.guide-body li + li { margin-top: 9px; }
+.guide-body p a, .guide-sources a { text-underline-offset: 4px; }
+.guide-terms { background: var(--paper); padding-inline: 20px; }
+.guide-terms > div { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; padding-block: 16px; }
+.guide-terms > div + div, .application-list > div + div { border-top: var(--row-divider); }
+.application-list { display: grid; gap: 14px; }
+.application-list > div + div { padding-top: 14px; }
+.application-list dt { color: var(--brand-green); font-size: 20px; font-weight: 750; }
+.application-list dd { margin-top: 4px; }
+.application-list div:target dt { text-decoration: underline; text-underline-offset: 5px; }
+.guide-terms dt { color: var(--brand-green); font-weight: 750; }
+.guide-request {
+  width: min(100% - 2 * var(--gutter), var(--reading-width));
+  margin: var(--section-space) auto;
+  padding: clamp(20px, 4vw, 36px);
+  background: var(--sage);
+}
+.guide-body > .guide-request + .guide-sources { padding-top: 0; }
+.guide-request .button-row { margin-top: 19px; }
+.guide-sources { color: var(--green); font-size: 15px; }
+.guide-sources h2 { font-size: var(--title); }
+
+@media (max-width: 720px) {
+  .guide-intro { grid-template-columns: 1fr; }
+  .guide-intro h1 { font-size: clamp(31px, 9.6vw, 42px); }
+  .guide-terms > div { grid-template-columns: 1fr; gap: 4px; }
+}

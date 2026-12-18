@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" fill="none">
+  <rect width="320" height="80" rx="12" fill="transparent"/>
+  <!-- Molecular / Grain Icon -->
+  <g transform="translate(10, 10)">
+    <circle cx="30" cy="30" r="28" fill="#14432A" opacity="0.1"/>
+    <path d="M30 8C17.85 8 8 17.85 8 30C8 42.15 17.85 52 30 52C42.15 52 52 42.15 52 30C52 17.85 42.15 8 30 8ZM30 46C21.16 46 14 38.84 14 30C14 21.16 21.16 14 30 14C38.84 14 46 21.16 46 30C46 38.84 38.84 46 30 46Z" fill="#0C6C00"/>
+    <!-- Starch Amylose helix / plant node -->
+    <path d="M30 16C23 22 21 34 30 44C39 34 37 22 30 16Z" fill="#75A510"/>
+    <circle cx="30" cy="24" r="3" fill="#FEFFEF"/>
+    <circle cx="26" cy="32" r="2.5" fill="#FEFFEF"/>
+    <circle cx="34" cy="34" r="2.5" fill="#FEFFEF"/>
+    <path d="M38 18L44 14M42 30L48 30M38 42L44 46" stroke="#A6D805" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="45" cy="13" r="2" fill="#A6D805"/>
+    <circle cx="49" cy="30" r="2" fill="#A6D805"/>
+    <circle cx="45" cy="47" r="2" fill="#A6D805"/>
+  </g>
+  <!-- Text -->
+  <text x="80" y="38" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="900" font-size="28" fill="#14432A" letter-spacing="-0.5">RS<tspan fill="#0C6C00">VINA</tspan></text>
+  <text x="82" y="55" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="600" font-size="10" fill="#1A1F16" letter-spacing="1.5">RESISTANT STARCH INGREDIENTS</text>
+</svg>

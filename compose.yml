@@ -1,0 +1,70 @@
+name: rsvina
+
+services:
+  website:
+    build:
+      context: .
+      target: website
+    image: ${COMPOSE_PROJECT_NAME}-website:local
+    restart: unless-stopped
+    depends_on:
+      inquiries:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${RSVINA_PORT:-18081}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging: &logs
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+  inquiries:
+    build:
+      context: .
+      target: inquiries
+    image: ${COMPOSE_PROJECT_NAME}-inquiries:local
+    restart: unless-stopped
+    volumes:
+      - inquiries:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 4s
+      retries: 3
+    logging: *logs
+
+  tunnel:
+    profiles: ["production"]
+    image: cloudflare/cloudflared:2026.8.3
+    command: ["tunnel", "--no-autoupdate", "--config", "/etc/cloudflared/config.yml", "run"]
+    restart: unless-stopped
+    depends_on:
+      website:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "cloudflared", "tunnel", "--metrics", "127.0.0.1:20241", "ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+    volumes:
+      - type: bind
+        source: ./docker/cloudflared.yml
+        target: /etc/cloudflared/config.yml
+        read_only: true
+      - type: bind
+        source: ${USERPROFILE:-.}/.cloudflared/a5c94735-6b1d-4ed3-8bd1-8bd452dd3351.json
+        target: /etc/cloudflared/tunnel.json
+        read_only: true
+        bind:
+          create_host_path: false
+    logging: *logs
+
+volumes:
+  inquiries:

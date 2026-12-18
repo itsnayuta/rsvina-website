@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!site/
+!site/**
+!scripts/
+!scripts/build_site.py
+!scripts/inquiries.py
+!src/
+!src/site_builder/
+!src/site_builder/*.py
+!src/inquiry_service/
+!src/inquiry_service/*.py
+!docker/
+!docker/nginx.conf

@@ -1,0 +1,16 @@
+/.playwright-mcp/
+/artifacts/
+/dist/
+/marketingskills/
+/site/.indexnow
+__pycache__/
+*.pyc
+.env
+.env.*
+.cloudflared/
+*credential*.xml
+tunnel.json
+*.pem
+*.key
+*.sqlite3*
+*.log

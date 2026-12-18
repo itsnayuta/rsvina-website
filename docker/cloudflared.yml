@@ -1,0 +1,7 @@
+tunnel: a5c94735-6b1d-4ed3-8bd1-8bd452dd3351
+credentials-file: /etc/cloudflared/tunnel.json
+metrics: 127.0.0.1:20241
+ingress:
+  - hostname: rsvina.com
+    service: http://website:8080
+  - service: http_status:404
